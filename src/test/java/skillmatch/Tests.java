@@ -27,7 +27,7 @@ public class Tests {
 
     public static void main(String[] a) throws Exception {
         MatchingEngine eng = new MatchingEngine();
-        Opportunity job = new Job("t", "Java Developer", "X", "Batangas City", "", "Bachelor's", 1, List.of("Java", "SQL", "Git", "Docker"), List.of("Backend"), "");
+        Opportunity job = new Job("t", "Java Developer", "X", "Batangas City", "", "Bachelor's", 1, List.of("Java", "SQL", "Git", "Docker"), List.of("Backend"));
         Profile full = new Profile(List.of("java", "SQL", "Git", "Docker"), List.of("Backend"), "Bachelor of Science", "Batangas City", "Job", 2);
         check("perfect profile scores 100 / Strong", eng.match(full, job).score == 100 && eng.match(full, job).level.equals("Strong Match"));
         Profile weak = new Profile(List.of("Java"), List.of(), "", "Cebu", "Internship", 0);
@@ -36,12 +36,18 @@ public class Tests {
         check("breakdown sums to score", w.breakdown.values().stream().mapToInt(Integer::intValue).sum() == w.score);
         check("level boundaries", CompatibilityLevel.fromScore(80) == CompatibilityLevel.STRONG && CompatibilityLevel.fromScore(79) == CompatibilityLevel.GOOD
             && CompatibilityLevel.fromScore(59) == CompatibilityLevel.FAIR && CompatibilityLevel.fromScore(39) == CompatibilityLevel.LOW);
-        Opportunity intern = new Internship("i", "Dev Intern", "X", "Remote", "", "Bachelor's", 3, List.of("Java"), List.of(), 8);
+        Opportunity intern = new Internship("i", "Dev Intern", "X", "Remote", "", "Bachelor's", 3, List.of("Java"), List.of());
         check("Internship caps required experience at 0.5 (polymorphism)", intern.requiredExperience() == 0.5 && job.requiredExperience() == 1);
+        for (String[] c : new String[][]{
+                {"Bachelor of Science in Information Systems", "Bachelor's"}, {"BS in Algorithms", "Bachelor's"},
+                {"Diploma in Computer Programs", "Vocational"}, {"MS Computer Science", "Master's"},
+                {"M.S.", "Master's"}, {"MBA", "Master's"}, {"MSc Data Science", "Master's"}, {"Jobs and tabs", "High School"}})
+            check("education '" + c[0] + "' -> " + c[1], Profile.normEducation(c[0]).equals(c[1]));
+        check("gap summary with no matches is not 'you already have'", !new SkillGapSummarizer(new TrainingRecommender()).summarize(List.of()).summary.contains("already have"));
         check("unknown education falls back to High School", new Profile(null, null, "???", "", "", 0).getEducation().equals("High School"));
         OpportunityRepository repo = OpportunityRepository.load(Tests.class.getResourceAsStream("/opportunities.json"));
         check("dataset loads and all records are tech", repo.all().size() >= 20 && repo.locations().containsAll(List.of("Any", "Remote", "Batangas City")));
-        try { new Job("x", "Barista", "X", "Batangas City", "", "High School", 0, List.of("Latte Art"), List.of(), "").validate(); check("non-tech opportunity rejected", false); }
+        try { new Job("x", "Barista", "X", "Batangas City", "", "High School", 0, List.of("Latte Art"), List.of()).validate(); check("non-tech opportunity rejected", false); }
         catch (IllegalArgumentException e) { check("non-tech opportunity rejected", true); }
 
         List<double[]> two = new ArrayList<>(), one = new ArrayList<>();

@@ -22,7 +22,7 @@ class AiService {
                 Object ey = m.get("experienceYears");
                 r.profile = new Profile(skills, interests, String.valueOf(m.get("education")), "", String.valueOf(m.get("preferredType")), ey instanceof Number n ? n.doubleValue() : 0);
                 r.usedAi = true;
-            } catch (Exception e) { r.profile = null; }
+            } catch (Exception e) { System.err.println("Claude resume extraction failed, using keyword fallback: " + e); r.profile = null; }
         }
         if (r.profile == null) { r.profile = analyzer.analyze(text, skillVocab, new ArrayList<>(tagVocab)); r.usedAi = false; }
         r.techRelated = analyzer.isTechRelated(r.profile);
@@ -42,7 +42,7 @@ class AiService {
                 Map<String, Object> m = (Map<String, Object>) o;
                 for (MatchResult r : results) if (r.id.equals(m.get("id")) && m.get("explanation") instanceof String s && !s.isBlank()) r.explanation = s;
             }
-        } catch (Exception e) { }
+        } catch (Exception e) { System.err.println("Claude match explanations failed, keeping template text: " + e); }
     }
 
     @SuppressWarnings("unchecked")
@@ -57,7 +57,7 @@ class AiService {
             Map<String, Object> adv = (Map<String, Object>) m.getOrDefault("advice", Map.of());
             for (GapItem i : base.items) if (adv.get(i.skill) instanceof String s && !s.isBlank()) i.advice = s;
             if (m.get("summary") instanceof String s && !s.isBlank()) base.summary = s;
-        } catch (Exception e) { }
+        } catch (Exception e) { System.err.println("Claude gap advice failed, keeping template text: " + e); }
         return base;
     }
 }

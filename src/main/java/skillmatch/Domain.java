@@ -30,21 +30,17 @@ abstract class Opportunity {
 }
 
 class Job extends Opportunity {
-    private final String salary;
     Job(String id, String title, String company, String location, String description, String minEducation,
-        double minExperience, List<String> skills, List<String> tags, String salary) {
+        double minExperience, List<String> skills, List<String> tags) {
         super(id, title, company, location, description, minEducation, minExperience, skills, tags);
-        this.salary = salary == null ? "" : salary;
     }
     @Override public String getType() { return "Job"; }
 }
 
 class Internship extends Opportunity {
-    private final int durationWeeks;
     Internship(String id, String title, String company, String location, String description, String minEducation,
-               double minExperience, List<String> skills, List<String> tags, int durationWeeks) {
+               double minExperience, List<String> skills, List<String> tags) {
         super(id, title, company, location, description, minEducation, minExperience, skills, tags);
-        this.durationWeeks = durationWeeks;
     }
     @Override public String getType() { return "Internship"; }
     @Override public double requiredExperience() { return Math.min(minExperience, 0.5); }

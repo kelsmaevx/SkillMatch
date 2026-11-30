@@ -19,8 +19,7 @@
   "tags": [
    "Backend",
    "Enterprise"
-  ],
-  "salary": "Sample"
+  ]
  },
  {
   "type": "Job",
@@ -42,8 +41,7 @@
   "tags": [
    "Backend",
    "Cloud"
-  ],
-  "salary": "Sample"
+  ]
  },
  {
   "type": "Job",
@@ -65,8 +63,7 @@
   "tags": [
    "Web Development",
    "Frontend"
-  ],
-  "salary": "Sample"
+  ]
  },
  {
   "type": "Job",
@@ -88,8 +85,7 @@
   "tags": [
    "Web Development",
    "UI/UX"
-  ],
-  "salary": "Sample"
+  ]
  },
  {
   "type": "Job",
@@ -111,8 +107,7 @@
   "tags": [
    "Data Science",
    "Analytics"
-  ],
-  "salary": "Sample"
+  ]
  },
  {
   "type": "Job",
@@ -134,8 +129,7 @@
   "tags": [
    "Testing",
    "Quality"
-  ],
-  "salary": "Sample"
+  ]
  },
  {
   "type": "Job",
@@ -155,8 +149,7 @@
   "tags": [
    "IT Support",
    "Networking"
-  ],
-  "salary": "Sample"
+  ]
  },
  {
   "type": "Job",
@@ -178,8 +171,7 @@
   "tags": [
    "Cloud",
    "DevOps"
-  ],
-  "salary": "Sample"
+  ]
  },
  {
   "type": "Job",
@@ -200,8 +192,7 @@
   "tags": [
    "Mobile",
    "Android"
-  ],
-  "salary": "Sample"
+  ]
  },
  {
   "type": "Job",
@@ -222,8 +213,7 @@
   "tags": [
    "Security",
    "Networking"
-  ],
-  "salary": "Sample"
+  ]
  },
  {
   "type": "Job",
@@ -245,8 +235,7 @@
   "tags": [
    "AI",
    "Data Science"
-  ],
-  "salary": "Sample"
+  ]
  },
  {
   "type": "Job",
@@ -268,8 +257,7 @@
   "tags": [
    "Web Development",
    "Backend"
-  ],
-  "salary": "Sample"
+  ]
  },
  {
   "type": "Internship",
@@ -289,8 +277,7 @@
   "tags": [
    "Backend",
    "Enterprise"
-  ],
-  "durationWeeks": 10
+  ]
  },
  {
   "type": "Internship",
@@ -310,8 +297,7 @@
   "tags": [
    "Web Development",
    "Frontend"
-  ],
-  "durationWeeks": 10
+  ]
  },
  {
   "type": "Internship",
@@ -331,8 +317,7 @@
   "tags": [
    "Testing",
    "Quality"
-  ],
-  "durationWeeks": 10
+  ]
  },
  {
   "type": "Internship",
@@ -352,8 +337,7 @@
   "tags": [
    "Data Science",
    "Analytics"
-  ],
-  "durationWeeks": 10
+  ]
  },
  {
   "type": "Internship",
@@ -371,8 +355,7 @@
   ],
   "tags": [
    "IT Support"
-  ],
-  "durationWeeks": 10
+  ]
  },
  {
   "type": "Internship",
@@ -392,8 +375,7 @@
   "tags": [
    "Cloud",
    "DevOps"
-  ],
-  "durationWeeks": 10
+  ]
  },
  {
   "type": "Internship",
@@ -412,8 +394,7 @@
   "tags": [
    "Mobile",
    "Android"
-  ],
-  "durationWeeks": 10
+  ]
  },
  {
   "type": "Internship",
@@ -431,7 +412,6 @@
   ],
   "tags": [
    "Security"
-  ],
-  "durationWeeks": 10
+  ]
  }
 ]
