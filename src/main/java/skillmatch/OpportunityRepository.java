@@ -19,9 +19,9 @@ class OpportunityRepository {
             double exp = ((Number) m.getOrDefault("minExperience", 0)).doubleValue();
             Opportunity o = "Internship".equals(type)
                 ? new Internship(id, (String) m.get("title"), (String) m.get("company"), (String) m.get("location"), (String) m.get("description"),
-                    (String) m.get("minEducation"), exp, sk, tg, ((Number) m.getOrDefault("durationWeeks", 8)).intValue())
+                    (String) m.get("minEducation"), exp, sk, tg)
                 : new Job(id, (String) m.get("title"), (String) m.get("company"), (String) m.get("location"), (String) m.get("description"),
-                    (String) m.get("minEducation"), exp, sk, tg, (String) m.get("salary"));
+                    (String) m.get("minEducation"), exp, sk, tg);
             o.validate();
             if (!seen.add(id)) throw new IllegalArgumentException("Duplicate opportunity id: " + id);
             list.add(o);
